@@ -6,7 +6,7 @@ const PAL = [[44,128,214],[20,168,150],[250,194,36],[122,100,204],[190,76,58],[1
 const frac = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`, sub = s => `<sub>${s}</sub>`;
 let bg, ink, dim; const theme = () => { bg = css('--bg'); ink = css('--ink'); dim = css('--dim'); };
 const MODES = [['umum','Umum'],['2','Biner'],['3','Terner'],['4','Kuaterner'],['ref','Referensi']];
-let st = {pane:'mic', lens:1, play:false, hl:null, names:true, mode:'umum', key:'feC', els:{2:['Cu','Ag'], 3:['Cr','Fe','Ni'], 4:['Al','Cu','Mg','Si']}, T:726, c:.4, noT:false, zoom:false, x3:[18,74,8], x4:[90,4,3,3], T3:1100, T4:500, heat:{open:false, mode:'ttt', q:[.75,.2,0,0,0], Ta:860, ta:30, tb:25, steps:[[650,8],[400,1000]], rate:40, tp:{T:400, t:60, n:1, r:5000, goal:45}}, mic:{show:false, bub:true, line:null, pins:[]}, rot:[.5,.35], cr:[.5,.35], cp:0, form:{}};
+let st = {pane:'mic', lens:1, play:false, hl:null, names:true, mode:'umum', key:'feC', els:{2:['Cu','Ag'], 3:['Cr','Fe','Ni'], 4:['Al','Cu','Mg','Si']}, T:726, c:.4, noT:false, zoom:false, x3:[18,74,8], x4:[90,4,3,3], T3:1100, T4:500, heat:{open:false, mode:'ttt', q:[.75,.2,0,0,0], Ta:860, ta:30, tb:25, steps:[[650,8],[400,1000]], rate:40, tp:{T:400, t:60, n:1, r:5000, goal:45}}, mic:{show:false, bub:false, line:null, pins:[]}, rot:[.5,.35], cr:[.5,.35], cp:0, form:{}};
 let S, M, sec, sl, dots, view, cur, cphase, jobs = {};
 const later = (k, f, ms = 60) => { clearTimeout(jobs[k]); jobs[k] = setTimeout(f, ms); };
 const cache = {};
@@ -49,7 +49,7 @@ function buildCtl() {
 
 /* ---------- muat sistem ---------- */
 function load(reset) {
-  stop(); st.hl = null; $('phcard').hidden = true;
+  stop(); st.hl = null; $('phcard').hidden = true; mc().show = mc().bub = false; hov = null;
   theme(); cmap = {'Fe₃C':[78,84,94]}; cphase = null; sec = sl = dots = null;
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.m === st.mode));
   $('lib').hidden = st.mode !== 'umum'; $('lib').style.display = st.mode === 'umum' ? '' : 'none'; $('elbox').hidden = st.mode === 'umum';
@@ -537,8 +537,8 @@ function overlay() {
   const taken = []; M2.pins.filter(p => p.k === sysK()).forEach(p => { const a = pos(p); if (!inb(a)) return; const sz = small ? 52 : 72, cl = (x, y) => [Math.max(L+sz/2, Math.min(L+W-sz/2, x)), Math.max(Tt+sz/2, Math.min(Tt+Hh-sz/2-34, y))], s1 = a[0] < L+W/2 ? 1 : -1, op = [[s1, -.55], [-s1, -.55], [s1, .9], [-s1, .9], [s1, -2], [-s1, -2], [2.4*s1, -.55], [2.4*s1, 1]].map(([i, j]) => cl(a[0]+i*(sz/2+16), a[1]+j*sz)), [x, y] = op.find(q => !taken.some(t => Math.abs(t[0]-q[0]) < sz+16 && Math.abs(t[1]-q[1]) < sz+34)) || op[0]; taken.push([x, y]); const i = M2.pins.indexOf(p);
     thumb(p, x, y, sz, a, multi() ? phs(calcQ(p)) : `<b>${fmt(p.T, 0)} °C, ${fmt(p.c, n0)}%</b><br>${phs(calcQ(p))}`, 'b', multi() ? `data-x="${p.x.join()}"` : `data-t="${p.T}" data-c="${p.c}"`); html = html.replace(/<\/span><\/div>$/, `</span><button class="rm" data-rm="${i}" aria-label="Lepas pin">×</button></div>`); });
   const bh = hov ? 270 : 326, a = pos(here), ax = Math.max(L, Math.min(L+W, a[0])), ay = Math.max(Tt, Math.min(Tt+Hh, a[1])), rt = ax < L+W/2, dn = ay < Tt+Hh/2, hz = rt ? `left:${ax+16}px` : `right:${view.w-ax+16}px`, vt = dn ? `top:${ay+10}px` : `bottom:${view.h-ay+10}px`, bt = `top:${Math.max(2, Math.min(view.h-bh, ay-bh/2))}px`;
-  if (M2.show && !M2.line || hov) { const q = calcQ(here), m = micro(q); html += `<div class="bub" style="${hz};${bt}"><canvas width="200" height="200" id="bmic"></canvas><p><b>${phs(q)}</b><br>${multi() ? fmt(q.T, 0)+' °C' : `${fmt(here.T, 0)} °C, ${fmt(here.c, n0)}% ${S.b}`}</p><ul>${Object.values(readMic(q, m)).filter(Boolean).slice(0, 3).map(v => `<li><b>${v[0]}</b>: ${v[1]}</li>`).join('')}</ul>${hov ? '' : '<div class="row"><button data-a="pin">Pin</button><button data-a="hide">Tutup</button></div>'}</div>`; ov.innerHTML = `<svg>${svg}</svg>`+html; paint($('bmic'), m.sp); }
-  else { if (M2.bub && !M2.line && !st.play) html += `<button class="see" data-a="show" style="${hz};${vt}">Lihat mikrostruktur</button>`; ov.innerHTML = `<svg>${svg}</svg>`+html; }
+  if (M2.show && !M2.line || hov) { const q = calcQ(here), m = micro(q); html += `<div class="bub" style="left:${Math.max(2, Math.min(view.w-162, rt ? ax+16 : ax-174))}px;${bt}"><canvas width="200" height="200" id="bmic"></canvas><p><b>${phs(q)}</b><br>${multi() ? fmt(q.T, 0)+' °C' : `${fmt(here.T, 0)} °C, ${fmt(here.c, n0)}% ${S.b}`}</p><ul>${Object.values(readMic(q, m)).filter(Boolean).slice(0, 3).map(v => `<li><b>${v[0]}</b>: ${v[1]}</li>`).join('')}</ul>${hov ? '' : '<div class="row"><button data-a="pin">Pin</button><button data-a="hide">Tutup</button></div>'}</div>`; ov.innerHTML = `<svg>${svg}</svg>`+html; paint($('bmic'), m.sp); }
+  else { if (M2.bub && !M2.line && !st.play) html += `<button class="see" data-a="show" style="left:${Math.max(L+2, Math.min(L+W-46, ax+(rt ? 20 : -64)))}px;top:${Math.max(Tt+2, Math.min(Tt+Hh-48, ay-(dn ? -14 : 58)))}px" aria-label="Lihat mikrostruktur di titik ini"><svg viewBox="0 0 20 20" width="24" height="24" style="position:static" aria-hidden="true"><path d="M8 2a6 6 0 1 0 3.500 10.900L16 17.500l1.500-1.500-4.600-4.500A6 6 0 0 0 8 2zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill="currentColor" fill-rule="evenodd"/></svg></button>`; ov.innerHTML = `<svg>${svg}</svg>`+html; }
   ov.querySelectorAll('.th canvas').forEach((c, i) => paint(c, micro(calcQ(jobsP[i])).sp));
   $('mshow').setAttribute('aria-pressed', M2.show && !M2.line); $('mv').setAttribute('aria-pressed', M2.line === 'v'); $('mh').setAttribute('aria-pressed', M2.line === 'h'); $('mv').hidden = $('mh').hidden = multi(); $('mclr').hidden = !M2.pins.some(p => p.k === sysK());
 }
@@ -550,7 +550,7 @@ for (const [i, v] of [['mv','v'],['mh','h']]) $(i).onclick = () => { mc().line =
 $('mclr').onclick = () => { mc().pins = mc().pins.filter(p => p.k !== sysK()); overlay(); };
 $('dia').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons || !mc().show || mc().line || !view) return; const v = view.inv(e.offsetX, e.offsetY); if (multi()) { if (v.some(a => a < 0)) { hov = null; return; } const d = st.mode === '4' ? st.x4[3] : 0; hov = {x:[...v.map(a => a*(100-d)), ...(d || st.mode === '4' ? [d] : [])]}; } else { if (v[0] < 0 || v[0] > S.max || v[1] < S.T[0] || v[1] > S.T[1]) { hov = null; return; } hov = {c:v[0], T:v[1]}; } later('hov', overlay, 25); });
 $('dia').addEventListener('pointerleave', () => { if (hov) { hov = null; later('hov', overlay, 25); } });
-$('dia').addEventListener('pointerdown', () => { hov = null; stop(); st.paused = false; if (st.hl) { st.hl = null; $('phcard').hidden = true; chipOn(); } if (!mc().show) mc().bub = true; });
+$('dia').addEventListener('pointerdown', () => { hov = null; stop(); st.paused = false; if (st.hl) { st.hl = null; $('phcard').hidden = true; chipOn(); } mc().bub = false; clearTimeout(jobs.bub); });
 
 /* ---------- cangkang aplikasi: cahaya suhu, panel, putar, zoom, chip fasa ---------- */
 const GLOW = [[25,[29,45,58]],[400,[38,42,50]],[560,[86,24,20]],[720,[142,30,14]],[900,[200,56,14]],[1080,[232,98,22]],[1280,[250,156,48]],[1480,[255,206,104]],[1700,[255,236,190]]];
@@ -635,6 +635,9 @@ function quick() { const row = (nm, r, attr) => { const L = hparts(r), p = hMix(
 $('ttab').onclick = e => { const r = e.target.closest('tr'); if (!r || !e.target.closest('button')) return; H().steps = r.dataset.q ? [] : [[+r.dataset.t, +r.dataset.s]]; heat(true); };
 $('cctab').onclick = e => { const r = e.target.closest('tr'); if (r && e.target.closest('button')) { H().rate = +r.dataset.r; heat(true); } };
 
+/* tombol lensa baru muncul setelah satu titik diketuk, lalu hilang sendiri */
+$('dia').addEventListener('pointerup', () => { if (mc().show || mc().line || st.play) return; mc().bub = true; later('ov', overlay, 40); later('bub', () => { mc().bub = false; overlay(); }, 6000); });
+
 /* ---------- referensi ---------- */
 function showRef(on) { $('app').hidden = on; $('refs').hidden = !on; if (on) { stop(); document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.m === 'ref')); scrollTo(0, 0); } }
 { const ks = Object.keys(SRC), no = c => ks.indexOf(c)+1; $('rlist').innerHTML = REFS.map(x => `<div><h3>${x[0]}</h3><p>${x[1]}</p><p class="dim">${x[2]}</p><p>Sumber: ${x[3].map(c => `<a href="#src-${c}">[${no(c)}]</a>`).join(' ')}</p></div>`).join('');
@@ -712,7 +715,7 @@ const hro = new ResizeObserver(() => document.documentElement.style.setProperty(
 let lw = 0; const ro = new ResizeObserver(() => { if (innerWidth+innerHeight/9999 !== lw) { lw = innerWidth+innerHeight/9999; later('rs', redraw, 80); } }); ro.observe(document.body);
 const mo = new MutationObserver(() => { redraw(); if (cur) panels(); }); mo.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', redraw); document.fonts?.ready.then(redraw);
-const FI = ['dpair','dT','dfind','dCs','dC0','dCx','dx','dt','fA','fB','fd'], start = d => { if (d?.mode) { st = {...st, ...d}; st.heat.tp ??= {T:400, t:60, n:1, r:5000, goal:45}; for (const i of FI) if (d.form?.[i] != null) $(i).value = d.form[i]; st.play = false; load(false); } else load(true); pane(st.pane || 'mic'); $('lens').value = st.lens || 1; diffusion(); };
+const FI = ['dpair','dT','dfind','dCs','dC0','dCx','dx','dt','fA','fB','fd'], start = d => { if (d?.mode) { st = {...st, ...d}; st.heat.tp ??= {T:400, t:60, n:1, r:5000, goal:45}; for (const i of FI) if (d.form?.[i] != null) $(i).value = d.form[i]; st.play = false; load(false); } else load(true); mc().bub = false; pane(st.pane || 'mic'); $('lens').value = st.lens || 1; diffusion(); };
 window.claude?.hot?.snapshot?.(() => ({...st, form:Object.fromEntries(FI.map(i => [i, $(i).value]))}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }

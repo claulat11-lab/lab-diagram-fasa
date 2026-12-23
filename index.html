@@ -103,6 +103,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;heigh
 #calcs .eq,#hcalc .eq{background:var(--soft);border:2px solid var(--line);border-radius:9px;padding:8px 11px}td,th{border-bottom-width:2px}
 #credit{border-top:3px solid #14191d;background:#14191d;color:#fff;position:relative;padding-top:34px}#credit::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--haz)}#gdlg{border-left:4px solid var(--ed)}#ghead{background:var(--y);color:#14191d;border-bottom:3px solid var(--ed)}#ghead #gq{color:var(--ink)}.gt .eqv{color:var(--steel)}
 #refs{background:var(--bg);border-block:3px solid var(--ed)}
+#hint{margin-top:6px}#ov .see{display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;animation:pop .25s ease-out}
 /* keterangan gambar */
 #lensbox,#hbox{position:relative}#hbox{max-width:430px;margin:12px 0}#hbox #hmic{margin:0}.anl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.anl path{stroke:#ffc91f;stroke-width:3;vector-effect:non-scaling-stroke;fill:none}.anl .o{stroke:#14191d;stroke-width:7}
 .pt2{position:absolute;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:#ffc91f;border:3px solid #14191d;pointer-events:none}
@@ -148,7 +149,7 @@ body.full #banner{display:none}
 <div id="shell">
 <div id="stage">
   <div id="pick"><div id="lib"></div><div id="elbox"><p id="elhint" style="font-weight:600;margin-bottom:6px"></p><div id="els"></div></div><p id="info" class="sm"></p></div>
-  <div class="dw"><canvas id="dia" tabindex="0" aria-label="Diagram fasa. Tombol panah menggeser titik."></canvas><div id="ov"></div><div id="boom" hidden></div></div>
+  <div class="dw"><canvas id="dia" tabindex="0" aria-label="Diagram fasa. Tombol panah menggeser titik."></canvas><div id="ov"></div><div id="boom" hidden></div></div><p class="sm dim" id="hint">Ketuk satu titik di diagram, lalu tekan ikon lensa yang muncul untuk melihat mikrostrukturnya.</p>
   <div class="tb"><button id="play" aria-pressed="false"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path id="playi" d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span id="playt">Putar pendinginan</span></button><span id="zbar"><button id="zout" aria-label="Perkecil">−</button><button id="zin" aria-label="Perbesar">+</button><button id="zre">Reset</button></span><button id="zoomS" aria-pressed="false">Daerah baja</button><button id="fullb" aria-pressed="false">Layar penuh</button></div>
   <div class="row" id="mbar"><button id="mshow">Mikrostruktur di titik</button><button id="mpin">Pin titik ini</button><button id="mv">Garis tegak</button><button id="mh">Garis datar</button><button id="mclr">Hapus semua pin</button><button id="noT" aria-pressed="false">Tanpa suhu</button><button id="names" aria-pressed="true">Nama garis</button></div>
   <div id="ctls"></div>
