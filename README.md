@@ -12,15 +12,19 @@ Aplikasi web interaktif untuk belajar diagram fasa logam. Bisa dibuka di HP, iPa
 - **Perlakuan panas baja:** TTT, CCT, dan tempering
 - **Struktur kristal, glosarium, dan referensi**
 
+## Video interaktif
+
+Folder `video/` berisi film "Dari cair sampai keras": kenapa ada diagram biner, terner, dan kuaterner, cerita baja dari cair sampai di-temper, lalu cara memakai aplikasinya. Penonton bisa ikut memilih dan mengetuk.
+
 ## Menjalankan
 
-Tidak perlu proses build. Buka `index.html`, atau jalankan server lokal:
+Tidak perlu proses build. Untuk aplikasinya, buka `index.html`. Videonya perlu server lokal:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Untuk GitHub Pages: Settings, Pages, Deploy from a branch, `main`, folder `/ (root)`.
+Untuk GitHub Pages: Settings, Pages, Deploy from a branch, `main`, folder `/ (root)`. Setelah aktif, aplikasi ada di `https://claulat11-lab.github.io/lab-diagram-fasa/` dan videonya di `https://claulat11-lab.github.io/lab-diagram-fasa/video/`.
 
 ## Berkas
 
@@ -32,6 +36,7 @@ Untuk GitHub Pages: Settings, Pages, Deploy from a branch, `main`, folder `/ (ro
 | `heat.js` | Kinetika TTT/CCT, kekerasan, tempering |
 | `mur.js` | Maskot Si Mur dan animasinya |
 | `glossary.js`, `refs.js` | Isi glosarium dan referensi |
+| `video/` | Film interaktif: gambar, suara, dan pemutarnya |
 
 ## Catatan
 

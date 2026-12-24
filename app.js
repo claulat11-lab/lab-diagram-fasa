@@ -716,6 +716,5 @@ let lw = 0; const ro = new ResizeObserver(() => { if (innerWidth+innerHeight/999
 const mo = new MutationObserver(() => { redraw(); if (cur) panels(); }); mo.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', redraw); document.fonts?.ready.then(redraw);
 const FI = ['dpair','dT','dfind','dCs','dC0','dCx','dx','dt','fA','fB','fd'], start = d => { if (d?.mode) { st = {...st, ...d}; st.heat.tp ??= {T:400, t:60, n:1, r:5000, goal:45}; for (const i of FI) if (d.form?.[i] != null) $(i).value = d.form[i]; st.play = false; load(false); } else load(true); mc().bub = false; pane(st.pane || 'mic'); $('lens').value = st.lens || 1; diffusion(); };
-window.claude?.hot?.snapshot?.(() => ({...st, form:Object.fromEntries(FI.map(i => [i, $(i).value]))}));
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+start({});
 }
